@@ -1,0 +1,71 @@
+﻿.registration-container {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.registration-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+ .registration-card h2 {
+    color: #333;
+    font-weight: 700;
+ }
+
+.body-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.body-content > asp\:contentplaceholder,
+.body-content > div {
+    flex: 1;
+}
+
+footer.footer {
+    margin-top: auto;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    flex: 1; 
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+.btn-primary {
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+
+.text-danger.small {
+    font-size: 0.85em;
+    margin-top: 4px;
+}

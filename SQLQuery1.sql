@@ -1,0 +1,3 @@
+﻿USE AgenciaViajesBD;
+GO
+ALTER TABLE Usuario ADD GoogleId NVARCHAR(255) NULL;

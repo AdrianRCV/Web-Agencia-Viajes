@@ -1,0 +1,159 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="WebRevuelo.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%: Page.Title %> - ReVuelo</title>
+    <link rel="stylesheet" type="text/css" href="~/Assets/css/bootstrap4/bootstrap.min.css" runat="server" />
+    <link rel="stylesheet" type="text/css" href="~/Assets/plugins/font-awesome-4.7.0/css/font-awesome.min.css" runat="server" />
+    <link rel="stylesheet" type="text/css" href="~/Assets/plugins/OwlCarousel2-2.2.1/owl.carousel.css" runat="server" />
+    <link rel="stylesheet" type="text/css" href="~/Assets/css/main_styles.css" runat="server" />
+    <link rel="stylesheet" type="text/css" href="~/Assets/css/responsive.css" runat="server" />
+    <style>
+        .header, .main_nav {
+            background-color: #31124b !important;
+        }
+        .main_nav_col .dropdown-menu {
+            background-color: #ffffff !important;
+            border: none !important;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15) !important;
+            padding: 10px 0 !important;
+            margin-top: 15px !important;
+        }
+        .main_nav_col .dropdown-item {
+            color: #180333 !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            font-size: 13px !important;
+            padding: 10px 20px !important;
+            display: block !important;
+            width: 100% !important;
+        }
+        .main_nav_col .dropdown-item:hover {
+            color: #fa9e1b !important;
+            background-color: #f8f9fa !important;
+        }
+        .main_nav_col .dropdown-divider {
+            border-top: 1px solid #eeeeee !important;
+        }
+    </style>
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+</head>
+<body>
+    <div class="super_container">
+        <form runat="server">
+            <asp:ScriptManager runat="server"></asp:ScriptManager>
+            <header class="header" style="position: relative !important;">
+                <nav class="main_nav">
+                    <div class="container-fluid" style="padding-left: 60px; padding-right: 60px;">
+                        <div class="row">
+                            <div class="col main_nav_col d-flex flex-row align-items-center">
+                                <div class="logo_container">
+                                    <div class="logo">
+                                        <a runat="server" href="~/">
+                                            <img src="Assets/images/logo.png" runat="server" alt="">ReVuelo
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="main_nav_container" style="margin-left: 40px;">
+                                    <ul class="main_nav_list">
+                                        <li class="main_nav_item"><a runat="server" href="~/">inicio</a></li>
+                                        <li class="main_nav_item"><a runat="server" href="~/About">nosotros</a></li>
+                                        <li class="main_nav_item"><a runat="server" href="~/AsistenteAyuda.aspx"><i class="fa fa-question-circle"></i> Ayuda</a></li>
+                                        <!--<li class="main_nav_item"><a runat="server" href="~/Vender.aspx">Vender</a></li> -->
+                                        <asp:PlaceHolder ID="phAdminLink" runat="server" Visible="false">
+                                            <li class="main_nav_item dropdown">
+                                                <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: #fa9e1b; font-weight: bold; text-transform: uppercase;">
+                                                    <i class="fa fa-cog"></i> Panel Admin
+                                                </a>
+                                                <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                                    <asp:PlaceHolder ID="phMenuBilletes" runat="server" Visible="false">
+                                                        <li><a class="dropdown-item" runat="server" href="~/Admin/GestionarBillete.aspx"><i class="fa fa-ticket fa-fw"></i> Billetes</a></li>
+                                                    </asp:PlaceHolder>
+                                                    <asp:PlaceHolder ID="phMenuUsuarios" runat="server" Visible="false">
+                                                        <li><a class="dropdown-item" runat="server" href="~/Admin/GestionarUsuarios.aspx"><i class="fa fa-users fa-fw"></i> Usuarios</a></li>
+                                                    </asp:PlaceHolder>
+                                                    <asp:PlaceHolder ID="phMenuRutas" runat="server" Visible="false">
+                                                        <li><a class="dropdown-item" runat="server" href="~/Admin/GestionarRutas.aspx"><i class="fa fa-road fa-fw"></i> Rutas</a></li>
+                                                    </asp:PlaceHolder>
+                                                </ul>
+                                            </li>
+                                        </asp:PlaceHolder>
+                                        <asp:PlaceHolder ID="phAgenciaLink" runat="server" Visible="false">
+                                            <li class="main_nav_item">
+                                                <a class="nav-link" runat="server" href="~/Admin/NuevoBillete.aspx" style="color: #fa9e1b; font-weight: bold; text-transform: uppercase;">
+                                                    <i class="fa fa-plus-circle"></i> Publicar Viaje
+                                                </a>
+                                            </li>
+                                        </asp:PlaceHolder>
+                                    </ul>
+                                </div>
+                                <div class="user_nav_container ml-auto">
+                                    <ul class="main_nav_list d-flex align-items-center">                                     
+                                        <li class="main_nav_item" style="margin-right: 25px; list-style: none;">
+                                            <a href="Carrito.aspx" style="color: #FFFFFF; font-size: 22px; position: relative; text-decoration: none; display: flex; align-items: center;">
+                                                <i class="fa fa-shopping-cart"></i>
+                                                <span class="badge badge-pill badge-warning" style="position: absolute; top: -8px; right: -12px; font-size: 11px; background: #fa9e1b; color: #180333; padding: 3px 6px; border-radius: 10px; font-weight: 800; border: 2px solid #31124b;">
+                                                    <asp:Literal ID="litCountCarrito" runat="server">0</asp:Literal>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <asp:PlaceHolder ID="phInvitado" runat="server">
+                                            <li class="main_nav_item" style="margin-right: 15px;">
+                                                 <a runat="server" href="~/Login" style="color: #FFFFFF; border: 2px solid #fa9e1b; padding: 10px 25px; border-radius: 25px; font-weight: 700; text-transform: uppercase;">LOGIN</a>
+                                            </li>
+                                            <li class="main_nav_item">
+                                                <a runat="server" href="~/Registro" style="border: 2px solid #fa9e1b; padding: 10px 20px; border-radius: 25px; color: #FFFFFF;">REGISTRO</a>
+                                            </li>
+                                        </asp:PlaceHolder>
+                                        <asp:PlaceHolder ID="phUsuario" runat="server" Visible="false">
+                                            <li class="main_nav_item dropdown">
+                                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: white; font-weight: 700; padding: 0;">
+                                                    <div style="width: 35px; height: 35px; background: #fa9e1b; border-radius: 50%; display: flex; align-items:center; justify-content:center; margin-right: 10px; color: #180333;">
+                                                        <asp:Literal ID="litInicial" runat="server"></asp:Literal>
+                                                    </div>
+                                                   <asp:Literal ID="litNombre" runat="server"></asp:Literal>
+                                                </a>
+                                                <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                                                    <li><a class="dropdown-item" runat="server" href="~/Perfil.aspx">Mi Perfil</a></li>
+                                                    <li><a class="dropdown-item" runat="server" href="~/MisPedidos.aspx">Mis Viajes</a></li>
+                                                    <li class="dropdown-divider"></li>
+                                                    <li><asp:LinkButton ID="btnCerrarSesion" runat="server" OnClick="btnCerrarSesion_Click" CssClass="dropdown-item text-danger">Cerrar Sesión</asp:LinkButton></li>
+                                                </ul>
+                                            </li>
+                                        </asp:PlaceHolder>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+            <div class="content_wrapper" style="min-height: 60vh;">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+            </div>
+            <footer class="footer" style="background: #180333; padding: 40px 0; color: #FFFFFF;">
+                <div class="container text-center">
+                    <div class="footer_logo" style="margin-bottom: 20px;">
+                        <a runat="server" href="~/"><img src="Assets/images/logo.png" runat="server" alt="">ReVuelo</a>
+                    </div>
+                    <p style="color: #FFFFFF;">Copyright &copy; <%: DateTime.Now.Year %> ReVuelo - Todos los derechos reservados</p>
+                    <p style="color: #FFFFFF;">Encuentranos en:</p>
+                    <a href="https://www.instagram.com/revuelo.oficial/" style="color: #BFCAFF;">📸Instagram</a>
+                    <br>
+                    <a href="https://x.com/OficialRevuelo" style="color: #BFCAFF;">🐦X</a>
+                    <br>
+                    <a href="https://x.com/OficialRevuelo" style="color: #BFCAFF;">👍Facebook</a>
+                </div>
+            </footer>
+        </form>
+    </div>
+    <script src='<%= ResolveUrl("~/Scripts/jquery-3.7.1.min.js") %>'></script>
+    <script src='<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>'></script>
+    <script src='<%= ResolveUrl("~/Assets/plugins/OwlCarousel2-2.2.1/owl.carousel.js") %>'></script>
+    <script src='<%= ResolveUrl("~/Assets/plugins/easing/easing.js") %>'></script>
+    <script src='<%= ResolveUrl("~/Assets/js/custom.js") %>'></script>
+</body>
+</html>
